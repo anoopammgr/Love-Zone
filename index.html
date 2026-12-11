@@ -262,5 +262,38 @@
       menuBtn.textContent = "☰";
     }));
   </script>
+  <!-- Messenger Floating Button -->
+<a href="https://m.me/lovelier01"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="messenger-float"
+   aria-label="Chat with us on Messenger">
+  <svg viewBox="0 0 24 24" width="32" height="32" fill="white">
+    <path d="M12 2C6.48 2 2 6.15 2 11.27c0 2.92 1.43 5.52 3.67 7.22V22l3.35-1.84c.95.26 1.95.4 2.98.4 5.52 0 10-4.15 10-9.29S17.52 2 12 2zm1.02 12.5-2.55-2.72-4.98 2.72 5.48-5.82 2.62 2.72 4.92-2.72-5.49 5.82z"/>
+  </svg>
+</a>
+
+<style>
+.messenger-float {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #0866FF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  z-index: 99999;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  transition: transform 0.2s ease;
+}
+
+.messenger-float:hover {
+  transform: scale(1.1);
+}
+</style>
 </body>
 </html>
