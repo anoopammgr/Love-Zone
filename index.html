@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Love Zone — a welcoming space to explore love, kindness, connection and meaningful feelings.">
+  <title>Love Zone | Feel the Love</title>
+  <style>
+    :root {
+      --red: #e51d35;
+      --deep-red: #b90f27;
+      --pink: #fff0f2;
+      --ink: #262126;
+      --muted: #70666b;
+      --white: #fff;
+      --shadow: 0 18px 55px rgba(125, 14, 39, .12);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--white);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(255,255,255,.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #f5dfe3;
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 850; font-size: 1.35rem; letter-spacing: -.7px; }
+    .brand-logo {
+      display: block;
+      width: 190px;
+      height: 62px;
+      object-fit: contain;
+      object-position: left center;
+    }
+    .brand span:last-child { color: var(--red); }
+    .links { display: flex; align-items: center; gap: 28px; font-size: .94rem; font-weight: 650; }
+    .links a:hover { color: var(--red); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 20px; border: 0; border-radius: 999px;
+      background: var(--red); color: white; font-weight: 750; cursor: pointer;
+      box-shadow: 0 9px 22px #e51d3530; transition: transform .2s, background .2s;
+    }
+    .btn:hover { transform: translateY(-2px); background: var(--deep-red); }
+    .menu-btn { display: none; border: 0; background: transparent; font-size: 1.7rem; color: var(--red); cursor: pointer; }
+    .hero {
+      overflow: hidden; position: relative; padding: 92px 0 82px;
+      background: radial-gradient(circle at 80% 20%, #ffe0e5 0, transparent 31%),
+                  radial-gradient(circle at 12% 80%, #fff0f2 0, transparent 28%), #fff;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.12fr .88fr; align-items: center; gap: 54px; }
+    .eyebrow { display: inline-block; color: var(--deep-red); background: var(--pink); padding: 7px 14px; border-radius: 999px; font-size: .82rem; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; }
+    h1 { font-size: clamp(2.8rem, 6vw, 5.3rem); line-height: 1.04; letter-spacing: -3px; margin: 20px 0; }
+    h1 em { color: var(--red); font-style: normal; }
+    .lead { max-width: 590px; color: var(--muted); font-size: 1.12rem; margin-bottom: 28px; }
+    .hero-art {
+      min-height: 390px; display: grid; place-items: center; position: relative;
+      border-radius: 42% 58% 53% 47% / 48% 42% 58% 52%;
+      background: linear-gradient(145deg, #fff0f2, #ffd5dc);
+    }
+    .heart { color: var(--red); font-size: clamp(8rem, 20vw, 13rem); line-height: 1; filter: drop-shadow(0 18px 18px #a30d2830); animation: float 3.5s ease-in-out infinite; }
+    .orbit { position: absolute; width: 75%; height: 75%; border: 2px solid #e51d3540; border-radius: 50%; transform: rotate(-25deg); }
+    .orbit:before, .orbit:after { content: "♥"; position: absolute; color: var(--red); background: #fff; border-radius: 50%; padding: 8px; }
+    .orbit:before { top: 8%; left: 10%; font-size: 1.1rem; }
+    .orbit:after { right: 7%; bottom: 12%; font-size: 1.5rem; }
+    @keyframes float { 50% { transform: translateY(-12px) scale(1.03); } }
+    section { padding: 78px 0; }
+    .section-head { text-align: center; max-width: 700px; margin: 0 auto 38px; }
+    .section-head h2 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -1.3px; margin: 8px 0 10px; }
+    .section-head p { color: var(--muted); margin: 0; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card { padding: 28px; border: 1px solid #f5dfe3; border-radius: 24px; background: white; box-shadow: var(--shadow); }
+    .card-icon { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 17px; background: var(--pink); color: var(--red); font-size: 1.5rem; }
+    .card h3 { margin: 17px 0 7px; }
+    .card p { color: var(--muted); margin: 0; }
+    .quote-area { background: #fff6f7; }
+    .quote-box { max-width: 790px; margin: auto; text-align: center; padding: 42px 30px; border: 1px solid #f5d3da; border-radius: 28px; background: white; box-shadow: var(--shadow); }
+    .quote-mark { color: var(--red); font-size: 3.5rem; line-height: .8; }
+    #quote { font-size: clamp(1.35rem, 3vw, 2rem); font-weight: 750; line-height: 1.4; margin: 16px 0 24px; }
+    .mood-panel { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 22px 0; }
+    .mood { border: 1px solid #f0c8d0; background: white; color: var(--ink); padding: 10px 16px; border-radius: 999px; cursor: pointer; font-weight: 700; }
+    .mood.active, .mood:hover { color: white; background: var(--red); border-color: var(--red); }
+    .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 45px; align-items: center; }
+    .about-visual { min-height: 280px; border-radius: 28px; display: grid; place-items: center; background: linear-gradient(140deg, #ffe8ec, #fff5f6); color: var(--red); font-size: 7rem; }
+    .about-copy h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; letter-spacing: -1px; }
+    .about-copy p { color: var(--muted); }
+    .contact { color: white; text-align: center; background: linear-gradient(130deg, #e51d35, #a90d27); }
+    .contact p { color: #ffe7eb; max-width: 620px; margin: 0 auto 24px; }
+    .contact .btn { color: var(--deep-red); background: white; box-shadow: none; }
+    footer { padding: 25px 0; text-align: center; color: var(--muted); font-size: .9rem; }
+    footer strong { color: var(--red); }
+    @media (max-width: 760px) {
+      .links { display: none; position: absolute; top: 76px; left: 0; right: 0; padding: 20px; background: white; border-bottom: 1px solid #f5dfe3; flex-direction: column; gap: 18px; }
+      .links.open { display: flex; }
+      .menu-btn { display: block; }
+      .brand-logo { width: 158px; height: 54px; }
+      .nav > .btn { display: none; }
+      .hero { padding: 62px 0; }
+      .hero-grid, .about-grid { grid-template-columns: 1fr; gap: 35px; }
+      .hero-art { min-height: 280px; }
+      .cards { grid-template-columns: 1fr; }
+      section { padding: 58px 0; }
+      h1 { letter-spacing: -2px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="Love Zone home">
+        <img src="love-zone-logo.webp" alt="Love Zone — Connect, Share, Feel Loved" class="brand-logo">
+      </a>
+      <nav class="links" id="navLinks" aria-label="Main navigation">
+        <a href="#home">Home</a><a href="#explore">Explore</a><a href="#about">About</a><a href="#contact">Contact</a>
+      </nav>
+      <a class="btn" href="#explore">Feel the Love <span>♥</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">Welcome to Love Zone</span>
+          <h1>A little more love.<br><em>A lot more meaning.</em></h1>
+          <p class="lead">A welcoming space to pause, explore your feelings, celebrate kindness and discover the many ways love makes life meaningful.</p>
+          <a class="btn" href="#explore">Explore Love Zone <span>→</span></a>
+        </div>
+        <div class="hero-art" aria-label="Decorative heart illustration">
+          <div class="orbit"></div><div class="heart">♥</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="explore">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Explore the feeling</span>
+          <h2>Love is more than one feeling</h2>
+          <p>It can be kindness, friendship, family, self-respect and the care we show every day.</p>
+        </div>
+        <div class="cards">
+          <article class="card"><div class="card-icon">♡</div><h3>Self-love</h3><p>Respect yourself, appreciate your journey and remember that your wellbeing matters.</p></article>
+          <article class="card"><div class="card-icon">✿</div><h3>Kindness</h3><p>Small thoughtful actions can make someone feel seen, valued and supported.</p></article>
+          <article class="card"><div class="card-icon">∞</div><h3>Connection</h3><p>Healthy connections grow through trust, honesty, respect and good communication.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote-area">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">A moment for you</span>
+          <h2>Take a little love with you</h2>
+          <p>Choose a feeling and discover a thoughtful reminder.</p>
+          <div class="mood-panel" role="group" aria-label="Choose your feeling">
+            <button class="mood active" data-mood="happy">😊 Happy</button>
+            <button class="mood" data-mood="sad">🌧️ Sad</button>
+            <button class="mood" data-mood="hopeful">✨ Hopeful</button>
+            <button class="mood" data-mood="unsure">💭 Unsure</button>
+          </div>
+        </div>
+        <div class="quote-box">
+          <div class="quote-mark">“</div>
+          <p id="quote" aria-live="polite">Your happiness is worth sharing, and your smile can brighten an ordinary day.</p>
+          <button class="btn" id="newQuote">Give me another reminder ↻</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap about-grid">
+        <div class="about-visual">♥</div>
+        <div class="about-copy">
+          <span class="eyebrow">Our little corner</span>
+          <h2>Welcome to <span style="color:var(--red)">Love Zone</span></h2>
+          <p>Love Zone is a place created to celebrate positive feelings and meaningful human connections. Whether you are here to find a little inspiration, reflect on your emotions or share kindness, we hope you leave feeling encouraged.</p>
+          <p>Created with care by <strong>Love Zone</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <span class="eyebrow" style="background:#ffffff22;color:white">Stay connected</span>
+        <h2 style="font-size:clamp(2rem,4vw,3rem);margin:12px 0">Let's keep kindness connected.</h2>
+        <p>Have a thought, suggestion or message for Love Zone? Get in touch with us.</p>
+        <!-- Replace the # below with your real Facebook Messenger link when available. -->
+        <a class="btn" id="messengerLink" href="#" target="_blank" rel="noopener">Contact us on Messenger ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© <span id="year"></span> <strong>Love Zone</strong> · Made with ♥ by Love Zone</div>
+  </footer>
+
+  <script>
+    const reminders = {
+      happy: [
+        "Your happiness is worth sharing, and your smile can brighten an ordinary day.",
+        "Celebrate the good moments. You deserve to enjoy them.",
+        "A joyful heart can make simple moments feel special."
+      ],
+      sad: [
+        "You do not have to feel okay every moment. Give yourself time and kindness.",
+        "A difficult day does not define your whole story.",
+        "Be gentle with yourself. Healing and hope can take time."
+      ],
+      hopeful: [
+        "Good things can grow from small steps taken with courage.",
+        "Keep room in your heart for new beginnings.",
+        "Your story is still unfolding. Let hope walk with you."
+      ],
+      unsure: [
+        "You do not need every answer today. Take one thoughtful step at a time.",
+        "Listen to your feelings, respect your boundaries and give yourself space.",
+        "Clarity often comes when you slow down and treat yourself with care."
+      ]
+    };
+
+    let currentMood = "happy";
+    const quote = document.getElementById("quote");
+
+    function showReminder() {
+      const choices = reminders[currentMood];
+      quote.textContent = choices[Math.floor(Math.random() * choices.length)];
+    }
+
+    document.querySelectorAll(".mood").forEach(button => {
+      button.addEventListener("click", () => {
+        currentMood = button.dataset.mood;
+        document.querySelectorAll(".mood").forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+        showReminder();
+      });
+    });
+
+    document.getElementById("newQuote").addEventListener("click", showReminder);
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    menuBtn.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(isOpen));
+      menuBtn.textContent = isOpen ? "×" : "☰";
+    });
+    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+      menuBtn.textContent = "☰";
+    }));
+  </script>
+</body>
+</html>
